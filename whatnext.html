@@ -1,0 +1,1981 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Career Guidance Platform</title>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ffffff 0%, #e8f5e9 50%, #e3f2fd 100%);
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    .app-container {
+      width: 100%;
+      min-height: 100%;
+      padding: 24px;
+      overflow-y: auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+      animation: fadeInDown 0.8s ease-out;
+    }
+
+    .header h1 {
+      color: #1565c0;
+      font-size: 42px;
+      margin-bottom: 12px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .header p {
+      color: #2e7d32;
+      font-size: 20px;
+      font-weight: 500;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 900px;
+      margin: 0 auto;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .card-title {
+      color: #1565c0;
+      font-size: 28px;
+      margin-bottom: 24px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .btn {
+      padding: 16px 40px;
+      border: none;
+      border-radius: 50px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%);
+      color: white;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(21,101,192,0.4);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+      color: white;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(46,125,50,0.4);
+    }
+
+    .btn-warning {
+      background: linear-gradient(135deg, #f57c00 0%, #e65100 100%);
+      color: white;
+    }
+
+    .btn-warning:hover:not(:disabled) {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(245,124,0,0.4);
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-group label {
+      display: block;
+      color: #1565c0;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid #b2dfdb;
+      border-radius: 10px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      background: #f9f9f9;
+    }
+
+    .form-group input.error,
+    .form-group select.error {
+      border-color: #d32f2f;
+      background: #ffebee;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #1565c0;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(21,101,192,0.1);
+    }
+
+    .error-text {
+      color: #d32f2f;
+      font-size: 13px;
+      margin-top: 4px;
+      display: none;
+    }
+
+    .error-text.show {
+      display: block;
+    }
+
+    .checkbox-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      padding: 12px;
+      background: #f1f8e9;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .checkbox-item:hover {
+      background: #c5e1a5;
+      transform: translateX(5px);
+    }
+
+    .checkbox-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-right: 10px;
+      cursor: pointer;
+      accent-color: #1565c0;
+    }
+
+    .checkbox-item label {
+      cursor: pointer;
+      color: #2e7d32;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .radio-item {
+      display: flex;
+      align-items: center;
+      padding: 12px;
+      background: #e3f2fd;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .radio-item:hover {
+      background: #90caf9;
+      transform: translateX(5px);
+    }
+
+    .radio-item input[type="radio"] {
+      width: 20px;
+      height: 20px;
+      margin-right: 10px;
+      cursor: pointer;
+      accent-color: #1565c0;
+    }
+
+    .radio-item label {
+      cursor: pointer;
+      color: #1565c0;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .error-message {
+      background: #ffebee;
+      color: #c62828;
+      padding: 12px 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      border-left: 4px solid #c62828;
+    }
+
+    .success-message {
+      background: #e8f5e9;
+      color: #2e7d32;
+      padding: 12px 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      border-left: 4px solid #2e7d32;
+    }
+
+    .info-message {
+      background: #fff3e0;
+      color: #e65100;
+      padding: 12px 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      border-left: 4px solid #f57c00;
+    }
+
+    .roadmap-step {
+      position: relative;
+      padding-left: 60px;
+      margin-bottom: 24px;
+    }
+
+    .roadmap-step::before {
+      content: '';
+      position: absolute;
+      left: 19px;
+      top: 50px;
+      width: 2px;
+      height: calc(100% - 30px);
+      background: linear-gradient(180deg, #1565c0 0%, #2e7d32 100%);
+    }
+
+    .roadmap-step:last-child::before {
+      display: none;
+    }
+
+    .roadmap-number {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #1565c0 0%, #2e7d32 100%);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 18px;
+      box-shadow: 0 4px 12px rgba(21,101,192,0.3);
+    }
+
+    .roadmap-content {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .roadmap-content h4 {
+      color: #1565c0;
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+
+    .roadmap-content p {
+      color: #555;
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+
+    .exam-card {
+      background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+      padding: 24px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      border-left: 4px solid #1565c0;
+      transition: all 0.3s ease;
+    }
+
+    .exam-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(21,101,192,0.2);
+    }
+
+    .exam-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .exam-title {
+      color: #0d47a1;
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .exam-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .exam-detail-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .exam-detail-label {
+      color: #1565c0;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .exam-detail-value {
+      color: #333;
+      font-size: 15px;
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .floating-shapes {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.1;
+      animation: float 20s infinite ease-in-out;
+    }
+
+    .shape1 {
+      width: 100px;
+      height: 100px;
+      background: #1565c0;
+      top: 10%;
+      left: 10%;
+      animation-delay: 0s;
+    }
+
+    .shape2 {
+      width: 150px;
+      height: 150px;
+      background: #2e7d32;
+      top: 60%;
+      right: 10%;
+      animation-delay: 5s;
+    }
+
+    .shape3 {
+      width: 80px;
+      height: 80px;
+      background: #1565c0;
+      bottom: 20%;
+      left: 20%;
+      animation-delay: 10s;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-30px) rotate(180deg);
+      }
+    }
+
+    #chatbot-toggle {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      padding: 0;
+      font-size: 24px;
+      box-shadow: 0 4px 20px rgba(21,101,192,0.4);
+      z-index: 999;
+    }
+
+    #chatbot-widget {
+      position: fixed;
+      bottom: 100px;
+      right: 30px;
+      width: 380px;
+      max-width: calc(100vw - 60px);
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      overflow: hidden;
+      z-index: 1000;
+      max-height: 70%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chatbot-header {
+      background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%);
+      color: white;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chatbot-close {
+      background: transparent;
+      border: none;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+      padding: 0;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: background 0.3s ease;
+    }
+
+    .chatbot-close:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    #chatbot-messages {
+      height: 350px;
+      overflow-y: auto;
+      padding: 16px;
+      background: #f5f5f5;
+      flex: 1;
+    }
+
+    .chat-message {
+      margin-bottom: 12px;
+      display: flex;
+      animation: slideIn 0.3s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .chat-message.user {
+      justify-content: flex-end;
+    }
+
+    .chat-bubble {
+      max-width: 80%;
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .chat-bubble.user {
+      background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%);
+      color: white;
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-bubble.bot {
+      background: white;
+      color: #333;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      border-bottom-left-radius: 4px;
+    }
+
+    .chat-input-container {
+      padding: 12px;
+      background: white;
+      border-top: 1px solid #e0e0e0;
+      display: flex;
+      gap: 8px;
+    }
+
+    #chatbot-input {
+      flex: 1;
+      padding: 10px;
+      border: 2px solid #b2dfdb;
+      border-radius: 20px;
+      font-size: 14px;
+    }
+
+    #chatbot-input:focus {
+      outline: none;
+      border-color: #1565c0;
+    }
+
+    .typing-indicator {
+      display: flex;
+      gap: 4px;
+      padding: 10px 14px;
+    }
+
+    .typing-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #999;
+      animation: typing 1.4s infinite;
+    }
+
+    .typing-dot:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .typing-dot:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes typing {
+      0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.7;
+      }
+      30% {
+        transform: translateY(-10px);
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header h1 {
+        font-size: 32px;
+      }
+
+      .header p {
+        font-size: 16px;
+      }
+
+      .card {
+        padding: 24px;
+      }
+
+      .card-title {
+        font-size: 22px;
+      }
+
+      .btn {
+        padding: 12px 24px;
+        font-size: 16px;
+      }
+
+      .checkbox-group {
+        grid-template-columns: 1fr;
+      }
+
+      #chatbot-widget {
+        right: 15px;
+        left: 15px;
+        width: auto;
+        max-width: none;
+      }
+
+      #chatbot-toggle {
+        right: 20px;
+        bottom: 20px;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="floating-shapes">
+   <div class="shape shape1"></div>
+   <div class="shape shape2"></div>
+   <div class="shape shape3"></div>
+  </div>
+  <div class="app-container">
+   <header class="header">
+    <h1 id="platform-title">Career Guidance Platform</h1>
+    <p id="welcome-message">Welcome to your future - Let's find your perfect path</p>
+   </header><!-- Welcome Screen -->
+   <main id="welcome-screen" class="card">
+    <h2 class="card-title">Choose Your Journey</h2>
+    <p style="text-align: center; color: #555; margin-bottom: 30px; font-size: 18px;">Select the path that best describes your situation</p>
+    <div class="button-group"><button class="btn btn-primary" onclick="selectJourney('educational')"> ð Educational Path </button> <button class="btn btn-warning" onclick="selectJourney('non-educational')"> ð¼ Skill-Based Path </button>
+    </div>
+    <div style="margin-top: 30px; padding: 20px; background: #fff3e0; border-radius: 12px; border-left: 4px solid #f57c00;">
+     <p style="color: #e65100; font-size: 14px; line-height: 1.6;"><strong>ð Skill-Based Path is for:</strong><br>
+       â¢ People with no formal education or dropouts<br>
+       â¢ Those wanting to earn early without extensive education<br>
+       â¢ Individuals interested in trades, services, or self-employment</p>
+    </div>
+   </main><!-- Login Screen -->
+   <div id="login-screen" class="card hidden">
+    <h2 class="card-title" id="login-heading">Let's Get Started</h2>
+    <div id="login-message"></div>
+    <form id="login-form">
+     <div class="form-group"><label for="full-name">Full Name *</label> <input type="text" id="full-name" required placeholder="Enter your full name" minlength="2"> <span class="error-text" id="error-full-name">Please enter a valid name (at least 2 characters)</span>
+     </div>
+     <div class="form-group"><label for="phone">Phone Number *</label> <input type="tel" id="phone" required placeholder="Enter 10-digit phone number" pattern="[0-9]{10}"> <span class="error-text" id="error-phone">Please enter a valid 10-digit phone number</span>
+     </div>
+     <div class="form-group"><label for="age">Age *</label> <input type="number" id="age" required min="10" max="100" placeholder="Enter your age"> <span class="error-text" id="error-age">Please enter a valid age between 10 and 100</span>
+     </div>
+     <div class="form-group"><label for="gender">Gender *</label> <select id="gender" required> <option value="">Select gender</option> <option value="male">Male</option> <option value="female">Female</option> <option value="other">Other</option> <option value="prefer-not-to-say">Prefer not to say</option> </select> <span class="error-text" id="error-gender">Please select your gender</span>
+     </div>
+     <div class="form-group"><label for="email">Email Address *</label> <input type="email" id="email" required placeholder="Enter your email"> <span class="error-text" id="error-email">Please enter a valid email address</span>
+     </div>
+     <div class="form-group"><label for="region">Region/State *</label> <input type="text" id="region" required placeholder="Enter your region or state" minlength="2"> <span class="error-text" id="error-region">Please enter your region</span>
+     </div>
+     <div class="form-group"><label for="country">Country *</label> <input type="text" id="country" required placeholder="Enter your country" minlength="2"> <span class="error-text" id="error-country">Please enter your country</span>
+     </div>
+     <div class="form-group"><label for="user-type">I am a *</label> <select id="user-type" required> <option value="">Select user type</option> <option value="student">Student</option> <option value="parent">Parent</option> <option value="job-seeker">Job Seeker</option> <option value="dropout">Dropout</option> </select> <span class="error-text" id="error-user-type">Please select user type</span>
+     </div>
+     <div class="form-group" id="education-field"><label for="current-education">Current Education Level *</label> <select id="current-education" required> <option value="">Select your current education</option> <option value="9th-class">9th Class</option> <option value="10th-class">10th Class</option> <option value="11th-class">11th Class (Intermediate 1st Year)</option> <option value="12th-class">12th Class (Intermediate 2nd Year)</option> <option value="completed-12th">Completed 12th</option> <option value="undergraduate">Undergraduate</option> <option value="graduate">Graduate</option> </select> <span class="error-text" id="error-current-education">Please select your education level</span>
+     </div>
+     <div class="button-group"><button type="submit" class="btn btn-primary" id="login-submit"> Continue to Quiz â </button>
+     </div>
+    </form>
+   </div><!-- Educational Quiz Screen -->
+   <div id="quiz-screen" class="card hidden">
+    <h2 class="card-title" id="quiz-heading">Tell Us About Yourself</h2>
+    <p id="quiz-greeting" style="text-align: center; color: #2e7d32; margin-bottom: 30px; font-size: 18px;"></p>
+    <div id="quiz-message"></div>
+    <form id="quiz-form">
+     <div class="form-group"><label>Educational Background *</label>
+      <div class="radio-group">
+       <div class="radio-item"><input type="radio" id="bg-after-9th" name="educational-background" value="after-9th" required> <label for="bg-after-9th">After 9th Class - Choosing Stream</label>
+       </div>
+       <div class="radio-item"><input type="radio" id="bg-after-10th" name="educational-background" value="after-10th" required> <label for="bg-after-10th">After 10th Class - Choosing Vocational/Diploma</label>
+       </div>
+       <div class="radio-item"><input type="radio" id="bg-after-12th" name="educational-background" value="after-12th" required> <label for="bg-after-12th">After 12th Class/Intermediate - Choosing Degree</label>
+       </div>
+      </div>
+     </div>
+     <div class="form-group"><label>Select Your Interested Skills (Choose multiple) *</label>
+      <div class="checkbox-group">
+       <div class="checkbox-item"><input type="checkbox" id="skill-critical" value="Critical Thinking"> <label for="skill-critical">Critical Thinking</label>
+       </div>
+       <div class="checkbox-item"><input type="checkbox" id="skill-problem" value="Problem-Solving"> <label for="skill-problem">Problem-Solving</label>
+       </div>
+       <div class="checkbox-item"><input type="checkbox" id="skill-communication" value="Communication"> <label for="skill-communication">Communication</label>
+       </div>
+       <div class="checkbox-item"><input type="checkbox" id="skill-collaboration" value="Collaboration"> <label for="skill-collaboration">Collaboration</label>
+       </div>
+       <div class="checkbox-item"><input type="checkbox" id="skill-time" value="Time Management"> <label for="skill-time">Time Management</label>
+       </div>
+       <div class="checkbox-item"><input type="checkbox" id="skill-adaptability" value="Adaptability"> <label for="skill-adaptability">Adaptability</label>
+       </div>
+       <div class="checkbox-item"><input type="checkbox" id="skill-leadership" value="Leadership"> <label for="skill-leadership">Leadership</label>
+       </div>
+       <div class="checkbox-item"><input type="checkbox" id="skill-digital" value="Digital Literacy"> <label for="skill-digital">Digital Literacy</label>
+       </div>
+       <div class="checkbox-item"><input type="checkbox" id="skill-creativity" value="Creativity"> <label for="skill-creativity">Creativity</label>
+       </div>
+       <div class="checkbox-item"><input type="checkbox" id="skill-financial" value="Financial Literacy"> <label for="skill-financial">Financial Literacy</label>
+       </div>
+       <div class="checkbox-item"><input type="checkbox" id="skill-research" value="Research Skills"> <label for="skill-research">Research Skills</label>
+       </div>
+       <div class="checkbox-item"><input type="checkbox" id="skill-resilience" value="Resilience"> <label for="skill-resilience">Resilience</label>
+       </div>
+      </div>
+     </div>
+     <div class="form-group"><label>Select Your Career Field Interest (Choose one) *</label>
+      <div class="radio-group">
+       <div class="radio-item"><input type="radio" id="field-transferable" name="career-field" value="Transferable Skills Field" required> <label for="field-transferable">Transferable Skills Field</label>
+       </div>
+       <div class="radio-item"><input type="radio" id="field-tech" name="career-field" value="Tech Careers Field" required> <label for="field-tech">Tech Careers Field</label>
+       </div>
+       <div class="radio-item"><input type="radio" id="field-business" name="career-field" value="Business Careers Field" required> <label for="field-business">Business Careers Field</label>
+       </div>
+       <div class="radio-item"><input type="radio" id="field-creative" name="career-field" value="Creative Careers Field" required> <label for="field-creative">Creative Careers Field</label>
+       </div>
+      </div>
+     </div>
+     <div id="stream-selection" class="form-group hidden"><label id="stream-label">Choose Your Stream/Path *</label>
+      <div id="stream-options" class="radio-group"></div>
+     </div>
+     <div class="button-group"><button type="submit" class="btn btn-primary" id="quiz-submit"> Complete Profile â </button>
+     </div>
+    </form>
+   </div><!-- Non-Educational Quiz Screen -->
+   <div id="skill-quiz-screen" class="card hidden">
+    <h2 class="card-title">Choose Your Skill Stream</h2>
+    <p id="skill-greeting" style="text-align: center; color: #2e7d32; margin-bottom: 30px; font-size: 18px;"></p>
+    <div id="skill-message"></div>
+    <form id="skill-form">
+     <div class="form-group"><label>Select Your Skill Stream *</label>
+      <div class="radio-group">
+       <div class="radio-item"><input type="radio" id="stream-construction" name="skill-stream" value="construction" required> <label for="stream-construction">ðï¸ Construction &amp; Trades (Mason, Carpenter, Plumber, Electrician)</label>
+       </div>
+       <div class="radio-item"><input type="radio" id="stream-driving" name="skill-stream" value="driving" required> <label for="stream-driving">ð Driving &amp; Transport (Driver, Delivery, Logistics)</label>
+       </div>
+       <div class="radio-item"><input type="radio" id="stream-hospitality" name="skill-stream" value="hospitality" required> <label for="stream-hospitality">ð½ï¸ Hospitality &amp; Services (Cook, Waiter, Hotel Staff, Housekeeping)</label>
+       </div>
+       <div class="radio-item"><input type="radio" id="stream-agriculture" name="skill-stream" value="agriculture" required> <label for="stream-agriculture">ð¾ Agriculture &amp; Dairy (Farming, Dairy, Poultry, Organic Farming)</label>
+       </div>
+       <div class="radio-item"><input type="radio" id="stream-handicrafts" name="skill-stream" value="handicrafts" required> <label for="stream-handicrafts">ð¨ Handicrafts &amp; Creative Work (Tailoring, Jewelry, Art, Pottery)</label>
+       </div>
+       <div class="radio-item"><input type="radio" id="stream-business" name="skill-stream" value="business" required> <label for="stream-business">ðª Small Business &amp; Self-Employment (Shop, Street Vendor, Services)</label>
+       </div>
+       <div class="radio-item"><input type="radio" id="stream-digital" name="skill-stream" value="digital" required> <label for="stream-digital">ð» Digital Low-Entry Jobs (Data Entry, Content Writing, Social Media)</label>
+       </div>
+      </div>
+     </div>
+     <div class="form-group"><label>Your Primary Skills (Choose multiple)</label>
+      <div class="checkbox-group">
+       <div class="checkbox-item"><input type="checkbox" id="skill-hands-on" value="Hands-on Work"> <label for="skill-hands-on">Hands-on Work</label>
+       </div>
+       <div class="checkbox-item"><input type="checkbox" id="skill-customer" value="Customer Service"> <label for="skill-customer">Customer Service</label>
+       </div>
+       <div class="checkbox-item"><input type="checkbox" id="skill-physical" value="Physical Strength"> <label for="skill-physical">Physical Strength</label>
+       </div>
+       <div class="checkbox-item"><input type="checkbox" id="skill-artistic" value="Artistic Ability"> <label for="skill-artistic">Artistic Ability</label>
+       </div>
+       <div class="checkbox-item"><input type="checkbox" id="skill-basic-computer" value="Basic Computer"> <label for="skill-basic-computer">Basic Computer</label>
+       </div>
+       <div class="checkbox-item"><input type="checkbox" id="skill-sales" value="Sales &amp; Marketing"> <label for="skill-sales">Sales &amp; Marketing</label>
+       </div>
+      </div>
+     </div>
+     <div class="button-group"><button type="submit" class="btn btn-primary" id="skill-submit"> Get Your Roadmap â </button>
+     </div>
+    </form>
+   </div><!-- Recommendations Screen -->
+   <div id="recommendations-screen" class="card hidden">
+    <h2 class="card-title" id="recommendations-title">Your Personalized Career Roadmap</h2>
+    <div id="user-summary" style="background: linear-gradient(135deg, #e3f2fd 0%, #e8f5e9 100%); padding: 20px; border-radius: 12px; margin-bottom: 30px;">
+     <h3 style="color: #1565c0; margin-bottom: 12px;">ð¤ Profile Summary</h3>
+     <div id="summary-content"></div>
+    </div>
+    <div style="margin-bottom: 30px;">
+     <h3 style="color: #2e7d32; margin-bottom: 16px; font-size: 24px;">ð¯ Recommended Career Paths</h3>
+     <div id="career-paths" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;"></div>
+    </div>
+    <div style="margin-bottom: 30px;">
+     <h3 style="color: #1565c0; margin-bottom: 16px; font-size: 24px;">ð Important Exams &amp; Registration</h3>
+     <div id="exams-list"></div>
+    </div>
+    <div style="margin-bottom: 30px;">
+     <h3 style="color: #2e7d32; margin-bottom: 16px; font-size: 24px;">ðºï¸ Your Step-by-Step Roadmap</h3>
+     <div id="roadmap-timeline"></div>
+    </div>
+    <div class="button-group" style="margin-top: 30px;"><button class="btn btn-secondary" onclick="resetApplication()"> Start New Profile </button>
+    </div>
+   </div><!-- Chatbot Toggle Button --> <button id="chatbot-toggle" class="btn btn-primary hidden"> ð¬ </button> <!-- Chatbot Widget -->
+   <div id="chatbot-widget" class="hidden">
+    <div class="chatbot-header">
+     <h3 style="margin: 0; font-size: 18px;" id="chatbot-greeting">Career Guide Assistant</h3><button class="chatbot-close" onclick="toggleChatbot()" aria-label="Close chatbot">Ã</button>
+    </div>
+    <div id="chatbot-messages"></div>
+    <div class="chat-input-container"><input type="text" id="chatbot-input" placeholder="Ask me anything..." aria-label="Chat message input"> <button onclick="sendChatMessage()" class="btn btn-primary" style="padding: 10px 20px; border-radius: 20px;">Send</button>
+    </div>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      platform_title: "Career Guidance Platform",
+      welcome_message: "Welcome to your future - Let's find your perfect path",
+      login_heading: "Let's Get Started",
+      quiz_heading: "Tell Us About Yourself",
+      recommendations_title: "Your Personalized Career Roadmap",
+      chatbot_greeting: "Hi! Ask me anything about careers",
+      primary_color: "#1565c0",
+      secondary_color: "#2e7d32"
+    };
+
+    let currentUserData = {};
+    let allUsers = [];
+    let selectedJourneyType = '';
+
+    const streamOptions = {
+      'after-9th': [
+        { value: 'mpc', label: 'MPC - Maths, Physics, Chemistry (Engineering/IT)' },
+        { value: 'bipc', label: 'BIPC - Biology, Physics, Chemistry (Medicine/Biotech)' },
+        { value: 'mec', label: 'MEC - Maths, Economics, Commerce (Business/Finance)' },
+        { value: 'cec', label: 'CEC - Commerce, Economics, Civics (Accounting/Management)' },
+        { value: 'arts', label: 'Arts/Humanities (Law/Journalism/Civil Services)' }
+      ],
+      'after-10th': [
+        { value: 'polytechnic-mechanical', label: 'Polytechnic Diploma - Mechanical Engineering' },
+        { value: 'polytechnic-civil', label: 'Polytechnic Diploma - Civil Engineering' },
+        { value: 'polytechnic-cs', label: 'Polytechnic Diploma - Computer Science' },
+        { value: 'iti', label: 'ITI - Industrial Training Institute' },
+        { value: 'fashion-design', label: 'Diploma - Fashion Designing' },
+        { value: 'interior-design', label: 'Diploma - Interior Designing' },
+        { value: 'medical-lab', label: 'Diploma - Medical Lab Technology' }
+      ],
+      'after-12th': [
+        { value: 'btech', label: 'BTech/BE - Engineering' },
+        { value: 'mbbs', label: 'MBBS - Medicine' },
+        { value: 'bds', label: 'BDS - Dental Surgery' },
+        { value: 'bcom', label: 'BCom - Commerce' },
+        { value: 'bba', label: 'BBA - Business Administration' },
+        { value: 'bca', label: 'BCA - Computer Applications' },
+        { value: 'bsc', label: 'BSc - Pure Sciences' },
+        { value: 'ba-psychology', label: 'BA - Psychology' },
+        { value: 'ba-journalism', label: 'BA - Journalism' },
+        { value: 'ba-llb', label: 'BA LLB - Law' },
+        { value: 'bdes', label: 'BDes - Design' },
+        { value: 'ca', label: 'CA - Chartered Accountancy' },
+        { value: 'cs', label: 'CS - Company Secretary' }
+      ]
+    };
+
+    const careerDatabase = {
+      'btech': {
+        careers: [
+          { title: 'Software Engineer', salary: 'â¹3.5-8 LPA', growth: 'High demand in IT sector' },
+          { title: 'Data Scientist', salary: 'â¹6-12 LPA', growth: 'Emerging field with great prospects' },
+          { title: 'Mechanical Engineer', salary: 'â¹3-6 LPA', growth: 'Manufacturing & automotive industries' },
+          { title: 'Civil Engineer', salary: 'â¹3-7 LPA', growth: 'Infrastructure development projects' }
+        ],
+        exams: [
+          { 
+            name: 'JEE Main', 
+            cost: 'â¹1,000 (General)', 
+            deadline: 'January - April (Twice a year)', 
+            link: 'https://jeemain.nta.nic.in',
+            eligibility: '12th passed with PCM (75% for General, 65% for SC/ST)',
+            attempts: 'Can attempt multiple times'
+          },
+          { 
+            name: 'JEE Advanced', 
+            cost: 'â¹2,800 (General)', 
+            deadline: 'May - June', 
+            link: 'https://jeeadv.ac.in',
+            eligibility: 'Top 2.5 lakh JEE Main qualifiers',
+            attempts: 'Maximum 2 consecutive attempts'
+          },
+          { 
+            name: 'BITSAT', 
+            cost: 'â¹3,400', 
+            deadline: 'March - April', 
+            link: 'https://www.bitsadmission.com',
+            eligibility: '12th passed with PCM (minimum 75%)',
+            attempts: 'Once per year'
+          },
+          { 
+            name: 'State Engineering Entrance', 
+            cost: 'â¹500-1,500', 
+            deadline: 'April - May', 
+            link: 'State-specific websites',
+            eligibility: 'Varies by state (generally 45-50% in 12th)',
+            attempts: 'Once per year'
+          }
+        ],
+        roadmap: [
+          { step: 'Complete 12th with PCM', description: 'Focus on Physics, Chemistry, and Mathematics. Aim for minimum 75% marks for JEE eligibility.', duration: 'Current' },
+          { step: 'Prepare for entrance exams', description: 'Join coaching or self-study for JEE Main/Advanced. Practice previous year papers and take mock tests regularly.', duration: '1-2 years' },
+          { step: 'Apply to colleges', description: 'Register for JEE Main (Jan/April), JEE Advanced (May), BITSAT (March), and state exams. Apply based on your scores.', duration: 'April - June' },
+          { step: 'Complete BTech', description: 'Choose specialization (CSE, ECE, Mechanical, Civil). Maintain good CGPA and participate in projects.', duration: '4 years' },
+          { step: 'Internships & skills', description: 'Complete 2-3 internships. Learn industry-relevant tools. Build portfolio projects.', duration: 'Year 2-4' },
+          { step: 'Campus placements', description: 'Prepare for aptitude tests and interviews. Apply to companies visiting campus. Average package: â¹3.5-8 LPA.', duration: 'Final year' },
+          { step: 'Career growth', description: 'Start career or pursue MTech/MS. With 3-5 years experience, salary can reach â¹10-20 LPA.', duration: 'Post-graduation' }
+        ]
+      },
+      'mbbs': {
+        careers: [
+          { title: 'General Physician', salary: 'â¹6-10 LPA', growth: 'Essential healthcare role' },
+          { title: 'Surgeon', salary: 'â¹10-25 LPA', growth: 'Specialized medical field' },
+          { title: 'Medical Researcher', salary: 'â¹8-15 LPA', growth: 'Academic & pharmaceutical research' }
+        ],
+        exams: [
+          { 
+            name: 'NEET UG', 
+            cost: 'â¹1,700 (General)', 
+            deadline: 'February - March', 
+            link: 'https://neet.nta.nic.in',
+            eligibility: '12th passed with PCB (50% for General, 40% for SC/ST/OBC)',
+            attempts: 'Unlimited attempts'
+          }
+        ],
+        roadmap: [
+          { step: 'Complete 12th with PCB', description: 'Focus on Biology, Physics, and Chemistry. Minimum 50% required for NEET eligibility.', duration: 'Current' },
+          { step: 'Prepare for NEET', description: 'Intensive preparation for NEET UG. Join coaching or structured self-study. Focus on NCERT thoroughly.', duration: '1-2 years' },
+          { step: 'Clear NEET exam', description: 'NEET conducted once per year (May). Score needs to be competitive for good colleges. General category cutoff: 50th percentile.', duration: 'May' },
+          { step: 'Counseling & admission', description: 'Participate in counseling rounds (All India Quota, State Quota, Deemed Universities). Choose college based on rank.', duration: 'June - August' },
+          { step: 'Complete MBBS', description: 'Study medical sciences, clinical rotations. Pass all professional exams. MBBS duration: 4.5 years + 1 year internship.', duration: '5.5 years' },
+          { step: 'Compulsory internship', description: 'Mandatory rotating internship in various departments. Hands-on patient care experience.', duration: '1 year' },
+          { step: 'Medical license & practice', description: 'Register with State Medical Council. Start practice or pursue MD/MS specialization. Starting salary: â¹6-12 LPA.', duration: 'Post-MBBS' }
+        ]
+      },
+      'bca': {
+        careers: [
+          { title: 'Web Developer', salary: 'â¹2.5-5 LPA', growth: 'High demand for web technologies' },
+          { title: 'App Developer', salary: 'â¹3-6 LPA', growth: 'Mobile app industry growing rapidly' },
+          { title: 'Database Administrator', salary: 'â¹3.5-7 LPA', growth: 'Data management essential for businesses' }
+        ],
+        exams: [
+          { 
+            name: 'CUET (UG)', 
+            cost: 'â¹800-1,000', 
+            deadline: 'February - March', 
+            link: 'https://cuet.samarth.ac.in',
+            eligibility: '12th passed with any stream',
+            attempts: 'Once per year'
+          },
+          { 
+            name: 'IPU CET', 
+            cost: 'â¹1,000', 
+            deadline: 'March - April', 
+            link: 'http://ipu.ac.in',
+            eligibility: '12th passed with Mathematics',
+            attempts: 'Once per year'
+          }
+        ],
+        roadmap: [
+          { step: 'Complete 12th', description: 'Any stream accepted, but Mathematics is preferred or mandatory in some universities.', duration: 'Current' },
+          { step: 'Apply for BCA admissions', description: 'Register for entrance exams (CUET, IPU CET, university-specific). Some colleges offer direct admission based on 12th marks.', duration: 'April - June' },
+          { step: 'Complete BCA degree', description: 'Learn programming (C, C++, Java, Python), web development, databases, and software engineering.', duration: '3 years' },
+          { step: 'Build programming skills', description: 'Practice coding daily. Build personal projects. Learn web frameworks (React, Angular) and mobile development.', duration: 'Throughout BCA' },
+          { step: 'Internships', description: 'Complete 1-2 internships in software companies or startups. Gain real-world project experience.', duration: 'Year 2-3' },
+          { step: 'Job placement or MCA', description: 'Campus placements with average package â¹2.5-5 LPA. Or pursue MCA for better opportunities (â¹4-8 LPA).', duration: 'After BCA' },
+          { step: 'Career advancement', description: 'Specialize in full-stack development, app development, or data science. With 3-5 years: â¹6-12 LPA.', duration: 'Post-placement' }
+        ]
+      },
+      'ca': {
+        careers: [
+          { title: 'Chartered Accountant', salary: 'â¹6-12 LPA (Starting)', growth: 'Own practice or corporate finance' },
+          { title: 'Tax Consultant', salary: 'â¹5-10 LPA', growth: 'High demand for tax expertise' },
+          { title: 'Financial Advisor', salary: 'â¹4-8 LPA', growth: 'Growing wealth management sector' }
+        ],
+        exams: [
+          { 
+            name: 'CA Foundation', 
+            cost: 'â¹1,500', 
+            deadline: 'January & July (Twice a year)', 
+            link: 'https://www.icai.org',
+            eligibility: 'After 12th or during 12th',
+            attempts: 'Unlimited'
+          },
+          { 
+            name: 'CA Intermediate', 
+            cost: 'â¹2,700', 
+            deadline: 'After Foundation + 8 months ITT', 
+            link: 'https://www.icai.org',
+            eligibility: 'CA Foundation pass + 8 months training',
+            attempts: 'Unlimited'
+          },
+          { 
+            name: 'CA Final', 
+            cost: 'â¹3,300', 
+            deadline: 'After Intermediate + Articleship', 
+            link: 'https://www.icai.org',
+            eligibility: 'Both groups of Intermediate + 3 years articleship',
+            attempts: 'Unlimited'
+          }
+        ],
+        roadmap: [
+          { step: 'Register for CA Foundation', description: 'After 12th (any stream), register with ICAI for CA Foundation. Study subjects: Accounting, Law, Economics, Quantitative Aptitude.', duration: '0-4 months' },
+          { step: 'Clear CA Foundation', description: 'Exam held twice a year (May & November). Need to pass all 4 papers. Self-study or join coaching.', duration: '4-8 months' },
+          { step: 'Complete ITT training', description: 'Compulsory 4 weeks Integrated Course on Information Technology and Soft Skills (ICITSS).', duration: '1 month' },
+          { step: 'Register for Intermediate', description: 'Register for CA Intermediate (2 groups, 8 papers). Study advanced accounting, taxation, auditing, costing.', duration: '8-12 months' },
+          { step: 'Clear CA Intermediate', description: 'Attempt both groups together or separately. Can start articleship after clearing one group.', duration: '1-2 years' },
+          { step: 'Complete articleship', description: 'Compulsory 3-year practical training under a practicing CA. Gain hands-on experience in auditing, taxation, consulting.', duration: '3 years' },
+          { step: 'Clear CA Final', description: 'Final exam (2 groups, 8 papers). Attempt after 2.5 years of articleship. Most challenging level.', duration: '6 months - 1 year' },
+          { step: 'Become Chartered Accountant', description: 'Complete 4 weeks Advanced ICITSS. Register as CA member. Start practice or join corporate. Salary: â¹6-12 LPA initially.', duration: 'After Final' }
+        ]
+      },
+      'mpc': {
+        careers: [
+          { title: 'Engineering (BTech)', salary: 'â¹3.5-8 LPA', growth: 'IT, Mechanical, Civil, Electronics' },
+          { title: 'Pure Sciences (BSc)', salary: 'â¹2.5-5 LPA', growth: 'Research, Teaching, Lab work' },
+          { title: 'Architecture', salary: 'â¹3-6 LPA', growth: 'Building design & urban planning' }
+        ],
+        exams: [
+          { 
+            name: 'JEE Main', 
+            cost: 'â¹1,000', 
+            deadline: 'January - April', 
+            link: 'https://jeemain.nta.nic.in',
+            eligibility: '12th with PCM (75% for General)',
+            attempts: 'Multiple'
+          },
+          { 
+            name: 'State Engineering Entrance', 
+            cost: 'â¹500-1,500', 
+            deadline: 'April - May', 
+            link: 'State-specific websites',
+            eligibility: 'Varies by state',
+            attempts: 'Once per year'
+          }
+        ],
+        roadmap: [
+          { step: 'Complete 11th & 12th MPC', description: 'Study Maths, Physics, Chemistry thoroughly. Aim for 75%+ marks for JEE eligibility.', duration: '2 years' },
+          { step: 'Prepare for entrance exams', description: 'Start preparation from 11th. Join coaching or self-study. Practice JEE Main, JEE Advanced, and state entrance exams.', duration: '11th-12th' },
+          { step: 'Appear for entrance exams', description: 'Register for JEE Main, JEE Advanced, BITSAT, state exams. Multiple attempts available for JEE Main.', duration: 'Jan-May' },
+          { step: 'Choose college & course', description: 'Based on rank, choose between BTech, BSc, or other courses. Participate in counseling rounds.', duration: 'June-July' },
+          { step: 'Pursue higher education', description: 'Complete BTech (4 years), BSc (3 years), or other programs. Focus on building skills and projects.', duration: '3-4 years' },
+          { step: 'Career opportunities', description: 'Engineering: â¹3.5-8 LPA in IT/core companies. BSc: â¹2.5-5 LPA or pursue MSc/PhD for research careers.', duration: 'Post-graduation' }
+        ]
+      },
+      'bipc': {
+        careers: [
+          { title: 'Doctor (MBBS)', salary: 'â¹6-12 LPA', growth: 'Healthcare & medical practice' },
+          { title: 'Pharmacist', salary: 'â¹2.5-5 LPA', growth: 'Pharmaceutical industry' },
+          { title: 'Biotechnologist', salary: 'â¹3-6 LPA', growth: 'Research & biotech companies' }
+        ],
+        exams: [
+          { 
+            name: 'NEET UG', 
+            cost: 'â¹1,700', 
+            deadline: 'February - March', 
+            link: 'https://neet.nta.nic.in',
+            eligibility: '12th with PCB (50% for General)',
+            attempts: 'Unlimited'
+          }
+        ],
+        roadmap: [
+          { step: 'Complete 11th & 12th BIPC', description: 'Focus on Biology, Physics, Chemistry. Minimum 50% required for NEET. Biology is most important.', duration: '2 years' },
+          { step: 'Prepare for NEET', description: 'Start from 11th. NEET is highly competitive. Join coaching or rigorous self-study. Focus on NCERT.', duration: '11th-12th' },
+          { step: 'Appear for NEET UG', description: 'Single entrance for all medical courses (MBBS, BDS, BAMS, BHMS). Exam held once per year in May.', duration: 'May' },
+          { step: 'Counseling & admission', description: 'Based on NEET rank, choose MBBS, BDS, Pharmacy, Nursing, Physiotherapy, or BSc courses.', duration: 'June-August' },
+          { step: 'Complete medical/paramedical education', description: 'MBBS: 5.5 years, BDS: 5 years, Pharmacy: 4 years, BSc: 3 years. Focus on clinical skills.', duration: '3-5.5 years' },
+          { step: 'Career opportunities', description: 'MBBS: â¹6-12 LPA. Can pursue MD/MS. Pharmacy: â¹2.5-5 LPA. BSc: â¹2.5-5 LPA or pursue MSc.', duration: 'Post-graduation' }
+        ]
+      },
+      'polytechnic-cs': {
+        careers: [
+          { title: 'Junior Developer', salary: 'â¹1.5-4 LPA', growth: 'Can upgrade to BTech' },
+          { title: 'Technical Support', salary: 'â¹2-3.5 LPA', growth: 'IT support roles' },
+          { title: 'Web Designer', salary: 'â¹2-4 LPA', growth: 'Freelance opportunities' }
+        ],
+        exams: [
+          { 
+            name: 'State Polytechnic Entrance', 
+            cost: 'â¹300-500', 
+            deadline: 'April - May', 
+            link: 'State-specific websites',
+            eligibility: '10th passed',
+            attempts: 'Once per year'
+          }
+        ],
+        roadmap: [
+          { step: 'Clear 10th standard', description: 'Minimum 35-40% marks required for polytechnic admission. Focus on Mathematics and Science.', duration: 'Current' },
+          { step: 'Apply for polytechnic entrance', description: 'Register for state polytechnic entrance exam. Some states offer direct admission based on 10th marks.', duration: 'April-May' },
+          { step: 'Complete diploma (3 years)', description: 'Learn computer programming, web development, databases, networking. Practical-oriented education.', duration: '3 years' },
+          { step: 'Build technical skills', description: 'Focus on programming languages, web technologies. Build projects. Participate in competitions.', duration: 'Throughout diploma' },
+          { step: 'Internships', description: 'Complete internship in IT company or startup during final year. Gain industry experience.', duration: 'Final year' },
+          { step: 'Job or lateral BTech entry', description: 'Get job with â¹1.5-4 LPA. OR pursue BTech via lateral entry (directly to 2nd year) for better opportunities.', duration: 'After diploma' },
+          { step: 'Career growth', description: 'With BTech: â¹3.5-7 LPA. Without BTech: Grow to â¹4-6 LPA with 3-5 years experience.', duration: 'Long-term' }
+        ]
+      },
+      'construction': {
+        careers: [
+          { title: 'Mason', salary: 'â¹15,000-30,000/month', growth: 'Construction sites, contractors' },
+          { title: 'Carpenter', salary: 'â¹12,000-28,000/month', growth: 'Furniture making, building work' },
+          { title: 'Plumber', salary: 'â¹15,000-35,000/month', growth: 'Residential & commercial projects' },
+          { title: 'Electrician', salary: 'â¹18,000-40,000/month', growth: 'Installation & maintenance work' }
+        ],
+        exams: [],
+        roadmap: [
+          { step: 'Basic literacy (optional)', description: 'Basic reading and writing helps but not mandatory. Can learn trade through apprenticeship.', duration: 'Flexible' },
+          { step: 'Identify your trade', description: 'Choose between Mason, Carpenter, Plumber, Electrician, Welder, Painter based on your interest and local demand.', duration: '1 week' },
+          { step: 'Find apprenticeship or training', description: 'Join a local contractor or experienced worker as helper/apprentice. Learn by doing. OR join short-term ITI courses (6 months - 2 years).', duration: '6 months - 2 years' },
+          { step: 'Government training programs', description: 'Enroll in Skill India programs (PMKVY), National Skill Development Corporation (NSDC). Free or subsidized training + certification.', duration: '3-6 months' },
+          { step: 'Learn safety & tools', description: 'Master tools usage, safety practices, measurement techniques. Practice regularly to improve speed and quality.', duration: 'Continuous' },
+          { step: 'Get certification (optional)', description: 'ITI certification or NSDC certification increases credibility and salary prospects.', duration: '3-12 months' },
+          { step: 'Start earning as helper', description: 'Begin working as helper/assistant. Salary: â¹8,000-15,000/month. Learn from experienced workers.', duration: 'Year 1-2' },
+          { step: 'Become skilled worker', description: 'After 2-3 years experience, work independently. Salary: â¹15,000-40,000/month depending on trade and skill level.', duration: 'Year 3+' },
+          { step: 'Start own business', description: 'With 5+ years experience, start your own contracting business. Hire helpers. Potential earnings: â¹40,000-1,00,000+/month.', duration: 'Year 5+' }
+        ],
+        resources: [
+          { name: 'Pradhan Mantri Kaushal Vikas Yojana (PMKVY)', link: 'https://www.pmkvyofficial.org', description: 'Free skill training & certification' },
+          { name: 'National Skill Development Corporation', link: 'https://nsdcindia.org', description: 'Training centers across India' },
+          { name: 'ITI Admission', link: 'https://www.ncvtmis.gov.in', description: 'Industrial Training Institutes' }
+        ]
+      },
+      'driving': {
+        careers: [
+          { title: 'Cab Driver (Ola/Uber)', salary: 'â¹20,000-40,000/month', growth: 'Flexible hours, own vehicle or rental' },
+          { title: 'Truck Driver', salary: 'â¹25,000-50,000/month', growth: 'Long-distance logistics' },
+          { title: 'Delivery Driver', salary: 'â¹15,000-30,000/month', growth: 'E-commerce boom' },
+          { title: 'Personal Driver', salary: 'â¹15,000-35,000/month', growth: 'Corporate & private clients' }
+        ],
+        exams: [],
+        roadmap: [
+          { step: 'Get learner\'s license', description: 'Visit RTO with age proof (18+), address proof, medical certificate. Pass written test. Fee: â¹150-200.', duration: '1 day' },
+          { step: 'Learn driving', description: 'Practice driving with licensed person OR join driving school (â¹2,000-5,000 for 15-30 days training).', duration: '1-2 months' },
+          { step: 'Get permanent license', description: 'After 30 days of learner\'s license, take driving test at RTO. Get permanent driving license. Fee: â¹200-300.', duration: '1 day' },
+          { step: 'Upgrade to commercial license', description: 'For cab/truck driving, convert to commercial license. Additional test required. Fee: â¹500-1,000.', duration: '1-2 weeks' },
+          { step: 'Gain experience', description: 'Start with small vehicles. Practice defensive driving. Learn route navigation and vehicle maintenance basics.', duration: '3-6 months' },
+          { step: 'Choose your path', description: 'Cab driver: Register with Ola/Uber. Truck: Join transport company. Delivery: Join Dunzo/Swiggy/Amazon. Personal: Apply through placement agencies.', duration: '1 month' },
+          { step: 'Start earning', description: 'Cab driver: â¹20,000-40,000/month. Truck: â¹25,000-50,000/month. Delivery: â¹15,000-30,000/month. Personal: â¹15,000-35,000/month.', duration: 'Immediate' },
+          { step: 'Own vehicle business', description: 'Save money to buy own vehicle. Cab/truck ownership can earn â¹40,000-1,00,000+/month. Can hire drivers too.', duration: '2-5 years' }
+        ],
+        resources: [
+          { name: 'Parivahan (RTO Services)', link: 'https://parivahan.gov.in', description: 'Online learner\'s license & DL applications' },
+          { name: 'Ola Driver Registration', link: 'https://www.olacabs.com', description: 'Become Ola driver partner' },
+          { name: 'Uber Driver Registration', link: 'https://www.uber.com/in/en/drive', description: 'Sign up as Uber driver' }
+        ]
+      },
+      'hospitality': {
+        careers: [
+          { title: 'Cook/Chef', salary: 'â¹12,000-35,000/month', growth: 'Restaurants, hotels, catering' },
+          { title: 'Waiter/Steward', salary: 'â¹10,000-20,000/month + tips', growth: 'Food & beverage service' },
+          { title: 'Hotel Staff', salary: 'â¹12,000-25,000/month', growth: 'Housekeeping, front desk, operations' },
+          { title: 'Catering Service', salary: 'â¹20,000-60,000/month', growth: 'Own catering business' }
+        ],
+        exams: [],
+        roadmap: [
+          { step: 'Basic hygiene training', description: 'Learn food safety, hygiene, cleanliness standards. Many free online courses available.', duration: '1-2 weeks' },
+          { step: 'Choose your specialty', description: 'Cook/Chef: Learn cooking skills. Waiter: Customer service training. Housekeeping: Cleaning & maintenance. Front desk: Communication skills.', duration: '1 month' },
+          { step: 'Free/low-cost training', description: 'Join government Skill India programs for hospitality. Or take short courses from hotel management institutes (â¹5,000-20,000 for 3-6 months).', duration: '3-6 months' },
+          { step: 'Practice & certification', description: 'For cooking: Practice different cuisines. Get food safety certification. For service: Practice customer interaction & table service.', duration: '3-6 months' },
+          { step: 'Start with entry-level job', description: 'Cook helper, trainee waiter, housekeeping staff. Salary: â¹10,000-15,000/month. Learn from experienced staff.', duration: 'Year 1' },
+          { step: 'Gain experience', description: 'Work in different establishments - small restaurants, hotels, cafes. Learn menu planning, inventory, customer handling.', duration: '1-3 years' },
+          { step: 'Advance your career', description: 'Experienced cook: â¹20,000-35,000/month. Head waiter: â¹18,000-25,000/month. Supervisor: â¹25,000-40,000/month.', duration: 'Year 3-5' },
+          { step: 'Start own business', description: 'Open small restaurant/tiffin service/catering business. Initial investment: â¹1-5 lakhs. Potential earnings: â¹30,000-1,00,000+/month.', duration: 'Year 5+' }
+        ],
+        resources: [
+          { name: 'Skill India - Hospitality', link: 'https://www.skillindiadigital.gov.in', description: 'Free hospitality training programs' },
+          { name: 'FSSAI Food Safety Training', link: 'https://fssai.gov.in', description: 'Food handlers training & certification' },
+          { name: 'National Skill Development Corporation', link: 'https://nsdcindia.org', description: 'Hospitality sector skill training' }
+        ]
+      },
+      'agriculture': {
+        careers: [
+          { title: 'Organic Farmer', salary: 'â¹20,000-50,000/month', growth: 'Own farm, organic market demand' },
+          { title: 'Dairy Farming', salary: 'â¹25,000-60,000/month', growth: 'Milk production & sales' },
+          { title: 'Poultry Farming', salary: 'â¹30,000-80,000/month', growth: 'Chicken & eggs business' },
+          { title: 'Agricultural Worker', salary: 'â¹10,000-20,000/month', growth: 'Farm labor & operations' }
+        ],
+        exams: [],
+        roadmap: [
+          { step: 'Learn farming basics', description: 'Understand soil, seasons, crop cycles, water management. Work with experienced farmers or join agricultural training programs.', duration: '1-3 months' },
+          { step: 'Government training programs', description: 'Join Krishi Vigyan Kendra (KVK) training, NABARD schemes, state agriculture department programs. Usually free or subsidized.', duration: '1-6 months' },
+          { step: 'Decide your focus', description: 'Crop farming (vegetables, grains), Dairy (cows/buffaloes), Poultry (chickens), Floriculture (flowers), or Mixed farming.', duration: '1 month' },
+          { step: 'Access to land', description: 'Own land (family/inherited), lease land (â¹5,000-20,000/acre/year), or sharecropping agreement. Start small: 0.5-2 acres.', duration: 'Varies' },
+          { step: 'Government schemes & loans', description: 'Apply for PM-KISAN (â¹6,000/year), Kisan Credit Card (low-interest loans), subsidies for equipment, drip irrigation, organic farming.', duration: '1-2 months' },
+          { step: 'Start small scale', description: 'Begin with low-investment crops/animals. Seasonal vegetables: â¹10,000-30,000 investment. Dairy (2-3 animals): â¹50,000-1,00,000. Poultry (100 birds): â¹20,000-40,000.', duration: '3-6 months' },
+          { step: 'Learn marketing', description: 'Sell at local markets, cooperatives, or directly to consumers. Join farmer producer organizations (FPOs). Use online platforms for organic products.', duration: 'Continuous' },
+          { step: 'Expand operations', description: 'After 1-2 years, reinvest profits. Expand land, animals, or crops. Organic farming premium prices: 20-30% more. Diversify income sources.', duration: 'Year 2+' },
+          { step: 'Sustainable income', description: 'Crop farming: â¹20,000-50,000/month. Dairy: â¹25,000-60,000/month. Poultry: â¹30,000-80,000/month. Combined approach yields best results.', duration: 'Year 3+' }
+        ],
+        resources: [
+          { name: 'PM-KISAN Scheme', link: 'https://pmkisan.gov.in', description: 'â¹6,000/year direct benefit transfer' },
+          { name: 'Kisan Credit Card', link: 'https://www.nabard.org', description: 'Low-interest agricultural loans' },
+          { name: 'Krishi Vigyan Kendra', link: 'https://kvk.icar.gov.in', description: 'Free agricultural training centers' }
+        ]
+      },
+      'handicrafts': {
+        careers: [
+          { title: 'Tailor/Boutique', salary: 'â¹15,000-40,000/month', growth: 'Custom clothing, alterations' },
+          { title: 'Jewelry Making', salary: 'â¹12,000-35,000/month', growth: 'Handmade jewelry, online sales' },
+          { title: 'Artist/Painter', salary: 'â¹10,000-50,000/month', growth: 'Artwork sales, commissions' },
+          { title: 'Handicraft Business', salary: 'â¹20,000-60,000/month', growth: 'Pottery, weaving, craft products' }
+        ],
+        exams: [],
+        roadmap: [
+          { step: 'Identify your craft', description: 'Choose based on interest & local demand: Tailoring, Jewelry making, Painting, Pottery, Weaving, Embroidery, Wood carving, etc.', duration: '1 week' },
+          { step: 'Learn the craft', description: 'Apprenticeship with local artisan (traditional way), Join vocational training centers (â¹2,000-10,000 for 3-6 months), or Learn from YouTube/online.', duration: '3-12 months' },
+          { step: 'Government training programs', description: 'National Institute of Fashion Technology (NIFT) programs, Handicrafts Board training, State handicrafts development corporations. Often free or subsidized.', duration: '3-6 months' },
+          { step: 'Practice & build portfolio', description: 'Create sample products. Build portfolio of your best work. Start with friends/family as first customers. Take photos for social media.', duration: '2-4 months' },
+          { step: 'Setup basic workshop', description: 'Tailoring: Sewing machine (â¹10,000-30,000), basic tools. Jewelry: Basic toolkit (â¹5,000-15,000). Painting: Supplies (â¹3,000-10,000). Start from home.', duration: '1-2 months' },
+          { step: 'Register your business', description: 'Get GST registration (if turnover > â¹20 lakhs). Register with Udyam for MSME benefits. Open business bank account.', duration: '1 month' },
+          { step: 'Start selling', description: 'Local markets & fairs, Social media (Instagram, Facebook), Online marketplaces (Etsy, Amazon Karigar, Flipkart Samarth), Local shops & boutiques.', duration: 'Immediate' },
+          { step: 'Build customer base', description: 'Focus on quality & unique designs. Offer custom work. Get customer reviews. Network with local businesses. Participate in exhibitions.', duration: 'Year 1-2' },
+          { step: 'Scale up business', description: 'Hire helpers/apprentices. Expand product range. Online website/e-commerce. B2B sales to stores. Earnings: â¹20,000-60,000+/month.', duration: 'Year 2-5' },
+          { step: 'Brand building', description: 'Build your brand identity. Premium positioning. Export opportunities. Train others. Potential earnings: â¹50,000-2,00,000+/month.', duration: 'Year 5+' }
+        ],
+        resources: [
+          { name: 'Office of Development Commissioner (Handicrafts)', link: 'http://handicrafts.nic.in', description: 'Government schemes & training for artisans' },
+          { name: 'Amazon Karigar', link: 'https://www.amazon.in/karigar', description: 'Sell handicrafts online' },
+          { name: 'Udyam Registration', link: 'https://udyamregistration.gov.in', description: 'MSME registration & benefits' }
+        ]
+      },
+      'business': {
+        careers: [
+          { title: 'Retail Shop Owner', salary: 'â¹20,000-70,000/month', growth: 'Grocery, general store, clothing' },
+          { title: 'Street Vendor', salary: 'â¹15,000-40,000/month', growth: 'Food, clothing, accessories' },
+          { title: 'Service Business', salary: 'â¹25,000-80,000/month', growth: 'Salon, repair, tutoring' },
+          { title: 'Online Business', salary: 'â¹10,000-1,00,000/month', growth: 'Reselling, dropshipping' }
+        ],
+        exams: [],
+        roadmap: [
+          { step: 'Choose your business idea', description: 'Retail: Grocery, mobile shop, clothing. Services: Salon, repair shop, coaching. Food: Tiffin service, snack stall. Online: Reselling products.', duration: '1-2 weeks' },
+          { step: 'Market research', description: 'Study local demand. Check competition. Talk to potential customers. Visit similar businesses. Identify gaps in market.', duration: '2-4 weeks' },
+          { step: 'Calculate investment needed', description: 'Small shop: â¹50,000-2,00,000. Street vending: â¹10,000-50,000. Service business: â¹20,000-1,00,000. Online: â¹5,000-30,000.', duration: '1 week' },
+          { step: 'Arrange funding', description: 'Own savings, Family support, Bank loan (Mudra loan up to â¹10 lakhs), Government schemes (PM SVANidhi for vendors, Stand-Up India).', duration: '1-2 months' },
+          { step: 'Get licenses & registrations', description: 'Shop license from municipal corporation, GST registration (if needed), FSSAI license (for food), Udyam registration for MSME benefits.', duration: '2-4 weeks' },
+          { step: 'Setup your business', description: 'Find location (rent shop or start from home), Purchase inventory/equipment, Setup display/workspace, Create pricing strategy.', duration: '1-2 months' },
+          { step: 'Launch & marketing', description: 'Grand opening, Distribute pamphlets, Social media pages, Word-of-mouth, Local advertising, Offer opening discounts.', duration: '1 month' },
+          { step: 'Daily operations', description: 'Maintain inventory, Track expenses, Build customer relationships, Quality service, Cleanliness, Flexible payment options (UPI).', duration: 'Ongoing' },
+          { step: 'Grow your business', description: 'Reinvest profits, Expand product range, Hire help if needed, Open additional locations, Build online presence. Potential: â¹50,000-1,50,000+/month.', duration: 'Year 2+' }
+        ],
+        resources: [
+          { name: 'Mudra Loan', link: 'https://www.mudra.org.in', description: 'Business loans up to â¹10 lakhs' },
+          { name: 'PM SVANidhi', link: 'https://pmsvanidhi.mohua.gov.in', description: 'Loan scheme for street vendors' },
+          { name: 'Startup India', link: 'https://www.startupindia.gov.in', description: 'Resources for small businesses' }
+        ]
+      },
+      'digital': {
+        careers: [
+          { title: 'Data Entry Operator', salary: 'â¹10,000-20,000/month', growth: 'Remote work, flexible hours' },
+          { title: 'Content Writer', salary: 'â¹12,000-30,000/month', growth: 'Freelance, work from home' },
+          { title: 'Social Media Assistant', salary: 'â¹10,000-25,000/month', growth: 'Manage business accounts' },
+          { title: 'Online Tutor', salary: 'â¹15,000-40,000/month', growth: 'Teach any subject online' }
+        ],
+        exams: [],
+        roadmap: [
+         { step: 'Learn basic computer skills', description: 'Typing (40+ WPM), MS Word, MS Excel, Email, Internet browsing. Join free courses at common service centers or online tutorials.', duration: '1-2 months' },
+          { step: 'Choose your digital path', description: 'Data entry: Fast typing + accuracy. Content writing: Good English/Hindi writing. Social media: Creative + trending awareness. Online tutoring: Teaching skills.', duration: '1 week' },
+          { step: 'Free online training', description: 'YouTube tutorials for your chosen field, Google Digital Unlocked (free certification), NIELIT free courses, Coursera/edX free courses.', duration: '1-3 months' },
+          { step: 'Build basic skills', description: 'Data entry: Practice typing speed & Excel. Writing: Start blog, practice writing daily. Social media: Create & manage own accounts. Tutoring: Plan teaching methods.', duration: '1-2 months' },
+          { step: 'Create online presence', description: 'LinkedIn profile (professional networking), Upwork/Fiverr profile (freelancing), Behance/Medium (portfolio), Resume preparation.', duration: '1-2 weeks' },
+          { step: 'Start with small gigs', description: 'Data entry: Start with micro jobs on Freelancer, Upwork. Writing: Write for content mills initially. Social media: Offer services to local businesses. Tutoring: Join online platforms.', duration: '1-2 months' },
+          { step: 'Gain experience & reviews', description: 'Complete projects on time. Ask for reviews. Build portfolio. Initially earn ₹8,000-15,000/month while building reputation.', duration: '3-6 months' },
+          { step: 'Increase rates & clients', description: 'After positive reviews, increase rates. Data entry: ₹10,000-20,000/month. Writing: ₹12,000-30,000/month. Social media: ₹10,000-25,000/month. Tutoring: ₹15,000-40,000/month.', duration: 'Year 1+' },
+          { step: 'Specialize & scale', description: 'Become expert in niche. Get long-term clients. Teach others. Create courses. Potential earnings: ₹30,000-80,000+/month.', duration: 'Year 2+' }
+        ],
+        resources: [
+          { name: 'Google Digital Unlocked', link: 'https://digitalunlocked.google.com', description: 'Free digital marketing certification' },
+          { name: 'NIELIT Online Courses', link: 'https://www.nielit.gov.in', description: 'Government IT training programs' },
+          { name: 'Upwork', link: 'https://www.upwork.com', description: 'Freelancing platform' },
+          { name: 'Coursera (Free Courses)', link: 'https://www.coursera.org', description: 'Free professional courses' }
+        ]
+      }
+    };
+
+    const dataHandler = {
+      onDataChanged(data) {
+        allUsers = data;
+      }
+    };
+
+    async function initializeApp() {
+      const initResult = await window.dataSdk.init(dataHandler);
+      if (!initResult.isOk) {
+        console.error("Failed to initialize data SDK");
+      }
+    }
+
+    function selectJourney(journey) {
+      selectedJourneyType = journey;
+      document.getElementById('welcome-screen').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+      
+      if (journey === 'non-educational') {
+        document.getElementById('education-field').style.display = 'none';
+        document.getElementById('current-education').removeAttribute('required');
+      } else {
+        document.getElementById('education-field').style.display = 'block';
+        document.getElementById('current-education').setAttribute('required', 'required');
+      }
+    }
+
+    function showInlineMessage(elementId, message, type) {
+      const messageDiv = document.getElementById(elementId);
+      messageDiv.innerHTML = <div class="${type === 'error' ? 'error-message' : type === 'info' ? 'info-message' : 'success-message'}">${message}</div>;
+      setTimeout(() => {
+        messageDiv.innerHTML = '';
+      }, 5000);
+    }
+
+    function validateField(field) {
+      const value = field.value.trim();
+      const errorElement = document.getElementById(error-${field.id});
+      let isValid = true;
+
+      field.classList.remove('error');
+      if (errorElement) errorElement.classList.remove('show');
+
+      if (field.id === 'full-name') {
+        if (value.length < 2) {
+          isValid = false;
+        }
+      } else if (field.id === 'phone') {
+        if (!/^[0-9]{10}$/.test(value)) {
+          isValid = false;
+        }
+      } else if (field.id === 'age') {
+        const age = parseInt(value);
+        if (age < 10 || age > 100) {
+          isValid = false;
+        }
+      } else if (field.id === 'email') {
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+          isValid = false;
+        }
+      } else if (field.type === 'select-one' && value === '') {
+        isValid = false;
+      } else if (field.required && value === '') {
+        isValid = false;
+      }
+
+      if (!isValid) {
+        field.classList.add('error');
+        if (errorElement) errorElement.classList.add('show');
+      }
+
+      return isValid;
+    }
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const fields = ['full-name', 'phone', 'age', 'gender', 'email', 'region', 'country', 'user-type'];
+      if (selectedJourneyType === 'educational') {
+        fields.push('current-education');
+      }
+
+      let allValid = true;
+      fields.forEach(fieldId => {
+        const field = document.getElementById(fieldId);
+        if (!validateField(field)) {
+          allValid = false;
+        }
+      });
+
+      if (!allValid) {
+        showInlineMessage('login-message', 'Please correct the errors in the form before continuing.', 'error');
+        return;
+      }
+
+      const submitButton = document.getElementById('login-submit');
+      submitButton.disabled = true;
+      submitButton.textContent = 'Processing...';
+
+      const fullName = document.getElementById('full-name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const age = parseInt(document.getElementById('age').value);
+      const gender = document.getElementById('gender').value;
+      const email = document.getElementById('email').value.trim();
+      const region = document.getElementById('region').value.trim();
+      const country = document.getElementById('country').value.trim();
+      const userType = document.getElementById('user-type').value;
+      const currentEducation = selectedJourneyType === 'educational' ? document.getElementById('current-education').value : 'N/A';
+
+      currentUserData = {
+        full_name: fullName,
+        phone_number: phone,
+        age: age,
+        gender: gender,
+        email: email,
+        region: region,
+        country: country,
+        user_type: userType,
+        current_education: currentEducation,
+        journey_type: selectedJourneyType,
+        quiz_completed: false,
+        created_at: new Date().toISOString()
+      };
+
+      document.getElementById('login-screen').classList.add('hidden');
+      
+      if (selectedJourneyType === 'educational') {
+        document.getElementById('quiz-screen').classList.remove('hidden');
+        document.getElementById('quiz-greeting').textContent = Hello ${fullName}! Let's discover your perfect career path.;
+      } else {
+        document.getElementById('skill-quiz-screen').classList.remove('hidden');
+        document.getElementById('skill-greeting').textContent = Hello ${fullName}! Let's find the best skill path for you.;
+      }
+
+      submitButton.disabled = false;
+      submitButton.textContent = 'Continue to Quiz →';
+    });
+
+    ['full-name', 'phone', 'age', 'gender', 'email', 'region', 'country', 'user-type', 'current-education'].forEach(fieldId => {
+      const field = document.getElementById(fieldId);
+      if (field) {
+        field.addEventListener('blur', () => validateField(field));
+        field.addEventListener('input', () => {
+          if (field.classList.contains('error')) {
+            validateField(field);
+          }
+        });
+      }
+    });
+
+    document.querySelectorAll('input[name="educational-background"]').forEach(radio => {
+      radio.addEventListener('change', (e) => {
+        const streamSelection = document.getElementById('stream-selection');
+        const streamOptionsDiv = document.getElementById('stream-options');
+        const streamLabel = document.getElementById('stream-label');
+        const selectedBackground = e.target.value;
+
+        streamSelection.classList.remove('hidden');
+        streamOptionsDiv.innerHTML = '';
+
+        const options = streamOptions[selectedBackground];
+        
+        if (selectedBackground === 'after-9th') {
+          streamLabel.textContent = 'Choose Your Intermediate Stream *';
+        } else if (selectedBackground === 'after-10th') {
+          streamLabel.textContent = 'Choose Your Vocational/Diploma Path *';
+        } else {
+          streamLabel.textContent = 'Choose Your Degree Program *';
+        }
+
+        options.forEach(option => {
+          const radioItem = document.createElement('div');
+          radioItem.className = 'radio-item';
+          radioItem.innerHTML = `
+            <input type="radio" id="stream-${option.value}" name="stream-choice" value="${option.value}" required>
+            <label for="stream-${option.value}">${option.label}</label>
+          `;
+          streamOptionsDiv.appendChild(radioItem);
+        });
+      });
+    });
+
+    document.getElementById('quiz-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      if (allUsers.length >= 999) {
+        showInlineMessage('quiz-message', 'Maximum limit of 999 profiles reached. Please contact support.', 'error');
+        return;
+      }
+
+      const submitButton = document.getElementById('quiz-submit');
+      submitButton.disabled = true;
+      submitButton.textContent = 'Saving Profile...';
+
+      const educationalBackground = document.querySelector('input[name="educational-background"]:checked').value;
+      
+      const selectedSkills = [];
+      document.querySelectorAll('#quiz-form input[type="checkbox"]:checked').forEach(checkbox => {
+        selectedSkills.push(checkbox.value);
+      });
+
+      if (selectedSkills.length === 0) {
+        showInlineMessage('quiz-message', 'Please select at least one skill.', 'error');
+        submitButton.disabled = false;
+        submitButton.textContent = 'Complete Profile →';
+        return;
+      }
+
+      const careerField = document.querySelector('input[name="career-field"]:checked').value;
+      const streamChoice = document.querySelector('input[name="stream-choice"]:checked');
+      
+      if (!streamChoice) {
+        showInlineMessage('quiz-message', 'Please select your stream/path.', 'error');
+        submitButton.disabled = false;
+        submitButton.textContent = 'Complete Profile →';
+        return;
+      }
+
+      currentUserData.educational_background = educationalBackground;
+      currentUserData.interested_skills = selectedSkills.join(', ');
+      currentUserData.interested_fields = careerField;
+      currentUserData.chosen_stream = streamChoice.value;
+      currentUserData.skill_stream = '';
+      currentUserData.quiz_completed = true;
+
+      const createResult = await window.dataSdk.create(currentUserData);
+
+      if (createResult.isOk) {
+        document.getElementById('quiz-screen').classList.add('hidden');
+        showRecommendations(currentUserData);
+      } else {
+        showInlineMessage('quiz-message', 'Failed to save profile. Please try again.', 'error');
+      }
+
+      submitButton.disabled = false;
+      submitButton.textContent = 'Complete Profile →';
+    });
+
+    document.getElementById('skill-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      if (allUsers.length >= 999) {
+        showInlineMessage('skill-message', 'Maximum limit of 999 profiles reached. Please contact support.', 'error');
+        return;
+      }
+
+      const submitButton = document.getElementById('skill-submit');
+      submitButton.disabled = true;
+      submitButton.textContent = 'Saving Profile...';
+
+      const skillStream = document.querySelector('input[name="skill-stream"]:checked');
+      
+      if (!skillStream) {
+        showInlineMessage('skill-message', 'Please select a skill stream.', 'error');
+        submitButton.disabled = false;
+        submitButton.textContent = 'Get Your Roadmap →';
+        return;
+      }
+
+      const selectedSkills = [];
+      document.querySelectorAll('#skill-form input[type="checkbox"]:checked').forEach(checkbox => {
+        selectedSkills.push(checkbox.value);
+      });
+
+      currentUserData.educational_background = 'non-educational';
+      currentUserData.skill_stream = skillStream.value;
+      currentUserData.interested_skills = selectedSkills.join(', ') || 'General skills';
+      currentUserData.interested_fields = 'Skill-Based Career';
+      currentUserData.chosen_stream = skillStream.value;
+      currentUserData.quiz_completed = true;
+
+      const createResult = await window.dataSdk.create(currentUserData);
+
+      if (createResult.isOk) {
+        document.getElementById('skill-quiz-screen').classList.add('hidden');
+        showRecommendations(currentUserData);
+      } else {
+        showInlineMessage('skill-message', 'Failed to save profile. Please try again.', 'error');
+      }
+
+      submitButton.disabled = false;
+      submitButton.textContent = 'Get Your Roadmap →';
+    });
+
+    function showRecommendations(userData) {
+      document.getElementById('recommendations-screen').classList.remove('hidden');
+      document.getElementById('chatbot-toggle').classList.remove('hidden');
+      
+      const summaryContent = document.getElementById('summary-content');
+      summaryContent.innerHTML = `
+        <p style="margin: 8px 0; color: #555;"><strong>Name:</strong> ${userData.full_name}</p>
+        <p style="margin: 8px 0; color: #555;"><strong>Journey Type:</strong> ${userData.journey_type === 'educational' ? 'Educational Path' : 'Skill-Based Path'}</p>
+        ${userData.educational_background !== 'non-educational' ? <p style="margin: 8px 0; color: #555;"><strong>Education Level:</strong> ${userData.educational_background.replace('-', ' ').toUpperCase()}</p> : ''}
+        <p style="margin: 8px 0; color: #555;"><strong>Chosen Path:</strong> ${userData.chosen_stream.toUpperCase().replace('-', ' ')}</p>
+        ${userData.interested_fields !== 'Skill-Based Career' ? <p style="margin: 8px 0; color: #555;"><strong>Career Interest:</strong> ${userData.interested_fields}</p> : ''}
+        <p style="margin: 8px 0; color: #555;"><strong>Key Skills:</strong> ${userData.interested_skills}</p>
+      `;
+
+      const careerInfo = careerDatabase[userData.chosen_stream] || {
+        careers: [{ title: 'Various opportunities available', salary: 'Varies', growth: 'Based on your chosen field' }],
+        exams: [],
+        roadmap: [
+          { step: 'Complete current education', description: 'Focus on finishing your current educational level.', duration: 'Current' },
+          { step: 'Research career options', description: 'Explore different career paths in your field of interest.', duration: '1-2 months' },
+          { step: 'Build relevant skills', description: 'Take courses, certifications, or training programs.', duration: '3-6 months' },
+          { step: 'Gain practical experience', description: 'Internships, projects, or apprenticeships.', duration: '6-12 months' },
+          { step: 'Start your career', description: 'Apply for jobs or start your own venture.', duration: 'Ongoing' }
+        ],
+        resources: []
+      };
+
+      const careerPathsDiv = document.getElementById('career-paths');
+      careerPathsDiv.innerHTML = '';
+      careerInfo.careers.forEach(career => {
+        const careerCard = document.createElement('div');
+        careerCard.style.cssText = 'background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); padding: 20px; border-radius: 12px; border-left: 4px solid #2e7d32;';
+        careerCard.innerHTML = `
+          <h4 style="color: #1b5e20; margin-bottom: 8px; font-size: 18px;">💼 ${career.title}</h4>
+          <p style="color: #2e7d32; font-size: 16px; font-weight: 600; margin-bottom: 4px;">${career.salary}</p>
+          <p style="color: #555; font-size: 14px;">${career.growth}</p>
+        `;
+        careerPathsDiv.appendChild(careerCard);
+      });
+
+      const examsListDiv = document.getElementById('exams-list');
+      examsListDiv.innerHTML = '';
+      if (careerInfo.exams && careerInfo.exams.length > 0) {
+        careerInfo.exams.forEach(exam => {
+          const examCard = document.createElement('div');
+          examCard.className = 'exam-card';
+          examCard.innerHTML = `
+            <div class="exam-header">
+              <div style="flex: 1;">
+                <h4 class="exam-title">📝 ${exam.name}</h4>
+              </div>
+              <a href="${exam.link}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 10px 20px; font-size: 14px; text-decoration: none; display: inline-block; white-space: nowrap;">
+                Visit Website →
+              </a>
+            </div>
+            <div class="exam-details">
+              <div class="exam-detail-item">
+                <span class="exam-detail-label">💰 Exam Cost</span>
+                <span class="exam-detail-value">${exam.cost}</span>
+              </div>
+              <div class="exam-detail-item">
+                <span class="exam-detail-label">📅 Registration Period</span>
+                <span class="exam-detail-value">${exam.deadline}</span>
+              </div>
+              <div class="exam-detail-item">
+                <span class="exam-detail-label">✅ Eligibility</span>
+                <span class="exam-detail-value">${exam.eligibility}</span>
+              </div>
+              <div class="exam-detail-item">
+                <span class="exam-detail-label">🔄 Attempts Allowed</span>
+                <span class="exam-detail-value">${exam.attempts}</span>
+              </div>
+            </div>
+          `;
+          examsListDiv.appendChild(examCard);
+        });
+      } else {
+        examsListDiv.innerHTML = '<p style="color: #555; font-size: 16px;">No entrance exams required for this path. You can get started with training and practical experience!</p>';
+      }
+
+      const roadmapDiv = document.getElementById('roadmap-timeline');
+      roadmapDiv.innerHTML = '';
+      careerInfo.roadmap.forEach((step, index) => {
+        const stepDiv = document.createElement('div');
+        stepDiv.className = 'roadmap-step';
+        stepDiv.innerHTML = `
+          <div class="roadmap-number">${index + 1}</div>
+          <div class="roadmap-content">
+            <h4>${step.step}</h4>
+            <p>${step.description}</p>
+            ${step.duration ? <p style="color: #1565c0; font-weight: 600; margin-top: 8px;">⏱️ Timeline: ${step.duration}</p> : ''}
+          </div>
+        `;
+        roadmapDiv.appendChild(stepDiv);
+      });
+
+      if (careerInfo.resources && careerInfo.resources.length > 0) {
+        const resourcesSection = document.createElement('div');
+        resourcesSection.style.cssText = 'margin-top: 30px; padding: 24px; background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); border-radius: 12px; border-left: 4px solid #f57c00;';
+        resourcesSection.innerHTML = '<h3 style="color: #e65100; margin-bottom: 16px; font-size: 22px;">🔗 Important Resources & Links</h3>';
+        
+        careerInfo.resources.forEach(resource => {
+          const resourceItem = document.createElement('div');
+          resourceItem.style.cssText = 'margin-bottom: 12px; padding: 12px; background: white; border-radius: 8px;';
+          resourceItem.innerHTML = `
+            <h4 style="color: #f57c00; margin-bottom: 4px; font-size: 16px;">${resource.name}</h4>
+            <p style="color: #555; font-size: 14px; margin-bottom: 6px;">${resource.description}</p>
+            <a href="${resource.link}" target="_blank" rel="noopener noreferrer" style="color: #1565c0; font-weight: 600; text-decoration: none;">
+              🔗 Visit Website →
+            </a>
+          `;
+          resourcesSection.appendChild(resourceItem);
+        });
+        
+        roadmapDiv.appendChild(resourcesSection);
+      }
+
+      initializeChatbot(userData);
+    }
+
+    let chatMessages = [];
+    let isTyping = false;
+
+    function initializeChatbot(userData) {
+      const greeting = window.elementSdk && window.elementSdk.config ? (window.elementSdk.config.chatbot_greeting || defaultConfig.chatbot_greeting) : defaultConfig.chatbot_greeting;
+      chatMessages = [{
+        type: 'bot',
+        text: ${greeting}! I'm your AI career assistant. ${userData.full_name}, I can help you with questions about your chosen path "${userData.chosen_stream.replace('-', ' ').toUpperCase()}", exams, colleges, skills, salaries, and more. What would you like to know?
+      }];
+      updateChatDisplay();
+    }
+
+    function toggleChatbot() {
+      const widget = document.getElementById('chatbot-widget');
+      widget.classList.toggle('hidden');
+      if (!widget.classList.contains('hidden')) {
+        document.getElementById('chatbot-input').focus();
+      }
+    }
+
+    function sendChatMessage() {
+      const input = document.getElementById('chatbot-input');
+      const message = input.value.trim();
+      
+      if (!message || isTyping) return;
+
+      chatMessages.push({ type: 'user', text: message });
+      input.value = '';
+      updateChatDisplay();
+
+      isTyping = true;
+      showTypingIndicator();
+
+      setTimeout(() => {
+        const botResponse = generateBotResponse(message);
+        removeTypingIndicator();
+        chatMessages.push({ type: 'bot', text: botResponse });
+        updateChatDisplay();
+        isTyping = false;
+      }, 800);
+    }
+
+    function showTypingIndicator() {
+      const messagesDiv = document.getElementById('chatbot-messages');
+      const typingDiv = document.createElement('div');
+      typingDiv.className = 'chat-message typing-indicator-container';
+      typingDiv.innerHTML = `
+        <div class="chat-bubble bot typing-indicator">
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+        </div>
+      `;
+      messagesDiv.appendChild(typingDiv);
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
+
+    function removeTypingIndicator() {
+      const typingIndicator = document.querySelector('.typing-indicator-container');
+      if (typingIndicator) {
+        typingIndicator.remove();
+      }
+    }
+
+    document.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter' && e.target.id === 'chatbot-input') {
+        sendChatMessage();
+      }
+    });
+
+    function generateBotResponse(userMessage) {
+      const msg = userMessage.toLowerCase();
+      const chosenStream = currentUserData.chosen_stream;
+      const careerInfo = careerDatabase[chosenStream];
+      
+      if (msg.includes('exam') || msg.includes('test') || msg.includes('entrance')) {
+        if (careerInfo && careerInfo.exams && careerInfo.exams.length > 0) {
+          const examNames = careerInfo.exams.map(e => ${e.name} (${e.cost})).join(', ');
+          return For ${chosenStream.replace('-', ' ').toUpperCase()}, the important exams are: ${examNames}. Check the "Important Exams" section above for detailed registration dates, eligibility, and official website links!;
+        }
+        return 'Your chosen path doesn\'t require specific entrance exams. You can start with training programs and practical experience. Check the roadmap section for detailed steps!';
+      }
+      
+      if (msg.includes('career') || msg.includes('job') || msg.includes('future') || msg.includes('work')) {
+        if (careerInfo && careerInfo.careers) {
+          const careers = careerInfo.careers.slice(0, 3).map(c => ${c.title} (${c.salary})).join(', ');
+          return With ${chosenStream.replace('-', ' ').toUpperCase()}, you can pursue careers like: ${careers}. These are growing fields with good opportunities! Check the career paths section above for more details.;
+        }
+        return 'Your chosen path opens up exciting career opportunities. Check the "Recommended Career Paths" section above for detailed information about salary ranges and growth potential.';
+      }
+      
+      if (msg.includes('salary') || msg.includes('earn') || msg.includes('money') || msg.includes('income') || msg.includes('pay')) {
+        if (careerInfo && careerInfo.careers && careerInfo.careers.length > 0) {
+          const salaryInfo = careerInfo.careers[0].salary;
+          return For ${chosenStream.replace('-', ' ').toUpperCase()}, starting salaries are typically around ${salaryInfo}. Remember, these are starting ranges and can grow significantly with experience, skills, and specialization! After 3-5 years, salaries can increase by 50-100%.;
+        }
+        return 'Salary depends on your specific role, location, and experience. Check the career paths section above for detailed salary information for different roles in your field.';
+      }
+      
+      if (msg.includes('roadmap') || msg.includes('steps') || msg.includes('how to') || msg.includes('process') || msg.includes('path')) {
+        return I've created a detailed step-by-step roadmap for you! Scroll up to the "Your Step-by-Step Roadmap" section to see each stage, what to do, and how long it takes. Follow it systematically for the best results. Which specific step do you want to know more about?;
+      }
+      
+      if (msg.includes('skill') || msg.includes('learn') || msg.includes('course') || msg.includes('training')) {
+        return For ${chosenStream.replace('-', ' ').toUpperCase()}, focus on building both technical and practical skills. Your roadmap section has detailed information about training programs. ${currentUserData.journey_type === 'educational' ? 'Consider online courses, internships, and hands-on projects.' : 'Look for government skill training programs, apprenticeships, and practice-based learning.'} Start with the basics and gradually advance!;
+      }
+      
+      if (msg.includes('college') || msg.includes('university') || msg.includes('admission') || msg.includes('institute')) {
+        if (currentUserData.journey_type === 'educational') {
+          return 'For college admissions: 1) Check the exam scores required, 2) Research colleges with good placements, 3) Consider location and fees, 4) Apply to multiple colleges, 5) Participate in all counseling rounds. Government colleges typically have lower fees. Check the official websites in the exams section above!';
+        }
+        return 'For your skill-based path, formal college isn\'t necessary! Focus on practical training programs, vocational institutes (like ITI), or government skill development centers. Check the resources section in your roadmap for links to training programs.';
+      }
+      
+      if (msg.includes('cost') || msg.includes('fee') || msg.includes('expense') || msg.includes('afford')) {
+        if (careerInfo && careerInfo.exams && careerInfo.exams.length > 0) {
+          const costs = careerInfo.exams.map(e => ${e.name}: ${e.cost}).join(', ');
+          return Exam fees: ${costs}. Additionally, budget for coaching (₹20,000-1,00,000), application fees, and college fees (Government: ₹50,000-2,00,000/year, Private: ₹1,00,000-5,00,000/year). Many government schemes and scholarships are available for financial support!;
+        }
+        if (currentUserData.journey_type === 'non-educational') {
+          return 'Good news! Most skill-based training programs are either free or low-cost (₹2,000-20,000). Government schemes like Skill India, PMKVY offer FREE training with certification. Initial business setup costs vary: Small business: ₹10,000-2,00,000. Check the roadmap for specific investment details!';
+        }
+        return 'Costs vary based on your path. Check the exams section for exam fees and the roadmap for training costs. Many government scholarships and financial aid options are available. Don\'t let cost be a barrier - explore all available support!';
+      }
+
+      if (msg.includes('time') || msg.includes('duration') || msg.includes('how long') || msg.includes('years')) {
+        if (careerInfo && careerInfo.roadmap) {
+          const totalYears = careerInfo.roadmap.filter(s => s.duration && s.duration.includes('year')).length;
+          return Based on your roadmap, the typical journey takes ${totalYears > 0 ? totalYears + '-' + (totalYears + 2) : '2-5'} years from start to career launch. However, with skill-based paths, you can start earning much sooner! Check your detailed roadmap above to see timeline for each step.;
+        }
+        return 'The timeline depends on your chosen path. Educational paths typically take 3-5 years, while skill-based paths can help you start earning within 6-12 months! Check your personalized roadmap above for detailed timeline of each step.';
+      }
+
+      if (msg.includes('website') || msg.includes('link') || msg.includes('official') || msg.includes('apply')) {
+        if (careerInfo && careerInfo.exams && careerInfo.exams.length > 0) {
+          return 'All official exam websites are listed in the "Important Exams" section above! Each exam card has a "Visit Website" button that will take you to the official registration portal. Make sure to bookmark these sites and check regularly for updates!';
+        }
+        if (careerInfo && careerInfo.resources && careerInfo.resources.length > 0) {
+          return 'Check the "Important Resources & Links" section in your roadmap! I\'ve included all official government schemes, training portals, and helpful websites for your path. Click on the links to access registration and more information.';
+        }
+        return 'Official websites and links are included in your roadmap and exams sections above. Look for the blue "Visit Website" buttons next to each exam or resource. These will take you directly to official portals for registration and information.';
+      }
+
+      if (msg.includes('help') || msg.includes('what can you') || msg.includes('assist')) {
+        return I can help you with:\n\n🎓 Career guidance and options for your path\n📝 Exam details, costs, and deadlines\n💰 Salary information and growth prospects\n🗺️ Understanding your roadmap\n🎯 Skill development advice\n🏫 College and admission information\n💡 Training programs and resources\n\nJust ask me anything about your career journey!;
+      }
+
+      if (msg.includes('scholarship') || msg.includes('financial aid') || msg.includes('loan')) {
+        return 'Financial support options:\n\n1️⃣ Government Scholarships: National Scholarship Portal (scholarships.gov.in)\n2️⃣ Education Loans: Available from banks (₹50,000-20,00,000)\n3️⃣ Merit Scholarships: Based on exam scores\n4️⃣ Category-based: SC/ST/OBC/Minority scholarships\n5️⃣ State Scholarships: Check your state education department\n\nDon\'t hesitate to explore these - education should not be limited by finances!';
+      }
+
+      if (msg.includes('thank') || msg.includes('thanks')) {
+        return You're welcome, ${currentUserData.full_name}! I'm here to help anytime. Remember, every expert was once a beginner. Stay focused, follow your roadmap, and you'll achieve your goals! Feel free to ask if you have more questions. 🌟;
+      }
+
+      if (msg.includes('hi') || msg.includes('hello') || msg.includes('hey')) {
+        return Hello ${currentUserData.full_name}! 👋 How can I help you today with your ${chosenStream.replace('-', ' ').toUpperCase()} career path? Ask me about exams, careers, salaries, roadmap, or anything else!;
+      }
+
+      return That's a great question about ${chosenStream.replace('-', ' ').toUpperCase()}! While I'm designed to help with career guidance, I recommend:\n\n1️⃣ Check the detailed roadmap section above\n2️⃣ Review the exams and career paths sections\n3️⃣ Ask me specific questions about: exams, careers, salaries, skills, colleges, costs, or timelines\n\nWhat specific aspect would you like to know more about?;
+    }
+
+    function updateChatDisplay() {
+      const messagesDiv = document.getElementById('chatbot-messages');
+      messagesDiv.innerHTML = '';
+      
+      chatMessages.forEach(msg => {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = chat-message ${msg.type};
+        
+        const bubble = document.createElement('div');
+        bubble.className = chat-bubble ${msg.type};
+        bubble.textContent = msg.text;
+        
+        msgDiv.appendChild(bubble);
+        messagesDiv.appendChild(msgDiv);
+      });
+      
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
+
+    function resetApplication() {
+      document.getElementById('recommendations-screen').classList.add('hidden');
+      document.getElementById('chatbot-toggle').classList.add('hidden');
+      document.getElementById('chatbot-widget').classList.add('hidden');
+      document.getElementById('welcome-screen').classList.remove('hidden');
+      document.getElementById('login-form').reset();
+      document.getElementById('quiz-form').reset();
+      document.getElementById('skill-form').reset();
+      document.getElementById('stream-selection').classList.add('hidden');
+      currentUserData = {};
+      chatMessages = [];
+      selectedJourneyType = '';
+    }
+
+    async function onConfigChange(config) {
+      const platformTitle = config.platform_title || defaultConfig.platform_title;
+      const welcomeMessage = config.welcome_message || defaultConfig.welcome_message;
+      const loginHeading = config.login_heading || defaultConfig.login_heading;
+      const quizHeading = config.quiz_heading || defaultConfig.quiz_heading;
+      const recommendationsTitle = config.recommendations_title || defaultConfig.recommendations_title;
+      const chatbotGreeting = config.chatbot_greeting || defaultConfig.chatbot_greeting;
+
+      document.getElementById('platform-title').textContent = platformTitle;
+      document.getElementById('welcome-message').textContent = welcomeMessage;
+      document.getElementById('login-heading').textContent = loginHeading;
+      document.getElementById('quiz-heading').textContent = quizHeading;
+      
+      const recommendationsTitleElement = document.getElementById('recommendations-title');
+      if (recommendationsTitleElement) {
+        recommendationsTitleElement.textContent = recommendationsTitle;
+      }
+      
+      const chatbotGreetingElement = document.getElementById('chatbot-greeting');
+      if (chatbotGreetingElement) {
+        chatbotGreetingElement.textContent = chatbotGreeting;
+      }
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.primary_color || defaultConfig.primary_color,
+              set: (value) => {
+                config.primary_color = value;
+                window.elementSdk.setConfig({ primary_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_color || defaultConfig.secondary_color,
+              set: (value) => {
+                config.secondary_color = value;
+                window.elementSdk.setConfig({ secondary_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["platform_title", config.platform_title || defaultConfig.platform_title],
+          ["welcome_message", config.welcome_message || defaultConfig.welcome_message],
+          ["login_heading", config.login_heading || defaultConfig.login_heading],
+          ["quiz_heading", config.quiz_heading || defaultConfig.quiz_heading],
+          ["recommendations_title", config.recommendations_title || defaultConfig.recommendations_title],
+          ["chatbot_greeting", config.chatbot_greeting || defaultConfig.chatbot_greeting]
+        ])
+      });
+    }
+
+    initializeApp();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b1e5afed7893989',t:'MTc2NjM5MzI1Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
